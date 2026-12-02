@@ -138,21 +138,46 @@ function CampaignContent() {
       </div>
     </div>,
 
+
     <div
       key="product"
-      className="flex h-full items-center bg-[#DDE1D5] px-7"
+      className="min-h-full overflow-y-auto bg-[#DDE1D5] px-7 pb-28 pt-24 md:flex md:h-full md:items-center md:overflow-hidden md:py-0"
     >
-      <div className="mx-auto grid w-full max-w-5xl items-center gap-10 md:grid-cols-2">
-        <div className="flex aspect-square items-center justify-center bg-[#EDEDE3]">
+      <div className="mx-auto grid w-full max-w-5xl items-center gap-7 md:grid-cols-2 md:gap-10">
+        <div className="mx-auto flex aspect-square w-full max-w-[min(58vw,28svh)] items-center justify-center bg-[#EDEDE3] md:max-w-none">
           <div className="text-center">
-            <span className="font-serif text-9xl text-[#82917D]">
+            <span className="font-serif text-7xl text-[#82917D] sm:text-9xl">
               {campaign.symbol}
             </span>
-            <p className="mt-5 text-[10px] tracking-[0.3em] text-[#657265]">
+            <p className="mt-4 text-[9px] tracking-[0.3em] text-[#657265] sm:text-[10px]">
               PRODUCT PHOTOGRAPHY
             </p>
           </div>
         </div>
+
+        <div className="mx-auto w-full max-w-xl">
+          <p className="text-[10px] tracking-[0.3em] text-[#9A805B]">
+            01 / PRODUCT SHOWCASE
+          </p>
+
+          <h2 className="mt-4 font-serif text-3xl leading-tight sm:mt-6 sm:text-5xl">
+            {campaign.product}
+          </h2>
+
+          <div className="my-5 h-px w-16 bg-[#C8AE83] sm:my-7" />
+
+          <p className="text-sm leading-7 text-[#657265]">
+            A closer look at a product selected to inspire,
+            connect, and bring something beautiful into
+            everyday life.
+          </p>
+
+          <p className="mt-6 text-[10px] tracking-[0.2em] text-[#657265] sm:mt-8 sm:text-xs">
+            FEATURED IN WIT. CAMPAIGN
+          </p>
+        </div>
+      </div>
+    </div>,
 
         <div>
           <p className="text-[10px] tracking-[0.3em] text-[#9A805B]">
