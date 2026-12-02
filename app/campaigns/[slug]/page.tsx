@@ -46,9 +46,7 @@ function CampaignContent() {
   const totalSlides = 4;
 
   const nextSlide = () => {
-    setActive((current) =>
-      Math.min(current + 1, totalSlides - 1)
-    );
+    setActive((current) => Math.min(current + 1, totalSlides - 1));
   };
 
   const previousSlide = () => {
@@ -57,38 +55,24 @@ function CampaignContent() {
 
   useEffect(() => {
     const handleKeyDown = (event: KeyboardEvent) => {
-      if (
-        event.key === "ArrowDown" ||
-        event.key === "ArrowRight"
-      ) {
-        setActive((current) =>
-          Math.min(current + 1, totalSlides - 1)
-        );
+      if (event.key === "ArrowDown" || event.key === "ArrowRight") {
+        setActive((current) => Math.min(current + 1, totalSlides - 1));
       }
 
-      if (
-        event.key === "ArrowUp" ||
-        event.key === "ArrowLeft"
-      ) {
-        setActive((current) =>
-          Math.max(current - 1, 0)
-        );
+      if (event.key === "ArrowUp" || event.key === "ArrowLeft") {
+        setActive((current) => Math.max(current - 1, 0));
       }
     };
 
     window.addEventListener("keydown", handleKeyDown);
-
-    return () =>
-      window.removeEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
   }, []);
 
   if (!campaign) {
     return (
       <main className="flex min-h-screen items-center justify-center bg-[#EDEDE3] text-[#35483D]">
         <div className="text-center">
-          <h1 className="font-serif text-4xl">
-            Campaign not found
-          </h1>
+          <h1 className="font-serif text-4xl">Campaign not found</h1>
           <a href="/" className="mt-6 inline-block underline">
             Back to homepage
           </a>
@@ -138,7 +122,6 @@ function CampaignContent() {
       </div>
     </div>,
 
-
     <div
       key="product"
       className="min-h-full overflow-y-auto bg-[#DDE1D5] px-7 pb-28 pt-24 md:flex md:h-full md:items-center md:overflow-hidden md:py-0"
@@ -173,30 +156,6 @@ function CampaignContent() {
           </p>
 
           <p className="mt-6 text-[10px] tracking-[0.2em] text-[#657265] sm:mt-8 sm:text-xs">
-            FEATURED IN WIT. CAMPAIGN
-          </p>
-        </div>
-      </div>
-    </div>,
-
-        <div>
-          <p className="text-[10px] tracking-[0.3em] text-[#9A805B]">
-            01 / PRODUCT SHOWCASE
-          </p>
-
-          <h2 className="mt-6 font-serif text-4xl leading-tight sm:text-5xl">
-            {campaign.product}
-          </h2>
-
-          <div className="my-7 h-px w-16 bg-[#C8AE83]" />
-
-          <p className="text-sm leading-8 text-[#657265]">
-            A closer look at a product selected to inspire,
-            connect, and bring something beautiful into
-            everyday life.
-          </p>
-
-          <p className="mt-8 text-xs tracking-[0.2em] text-[#657265]">
             FEATURED IN WIT. CAMPAIGN
           </p>
         </div>
@@ -317,10 +276,7 @@ function CampaignContent() {
         }}
       >
         {slides.map((slide, index) => (
-          <section
-            key={index}
-            className="h-[100svh] w-full"
-          >
+          <section key={index} className="h-[100svh] w-full">
             {slide}
           </section>
         ))}
